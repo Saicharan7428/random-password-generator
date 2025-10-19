@@ -1,0 +1,87 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #aac2c4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        body > div {
+            background-color: #050505;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #0f0d0d;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color:white;
+        }
+
+        .show {
+            font-weight: bold;
+            color:white;
+            background-color: #0b63bab9;
+            padding: 5px 10px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color:rgb(185, 190, 78);
+            color:#090101
+        }
+
+    </style>
+
+</head>
+<body>
+    <div>
+        <p class="pass">Random password is:<span id="show"></span></p>
+        <button onclick="generate()">Generate Random Password</button>
+    </div>
+
+    <script>
+        function generate(){
+         var passwordList="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234s6789@#$&*",
+        
+         password=[]
+
+         for(i=1;i<=6;i++){
+             var randomnumber=Math.floor(Math.random()*passwordList.length)
+             var randomcharacter=passwordList.charAt(randomnumber)
+             password.push(randomcharacter)
+
+         }
+         password=password.join("")
+         console.log(password)
+         document.getElementById("show").innerHTML=password
+       }
+    </script>
+</body>
+</html>
